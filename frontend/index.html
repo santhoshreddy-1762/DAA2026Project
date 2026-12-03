@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambulance Route Optimizer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✚</span><div><h1>RescueRoute</h1><p>AMBULANCE ROUTE OPTIMIZER</p></div></div>
+    <span class="status"><i></i> SYSTEM READY</span>
+  </header>
+  <main class="layout">
+    <section class="panel">
+      <div class="intro"><span class="eyebrow">EMERGENCY RESPONSE</span><h2>Find the fastest route.</h2><p>Plan an ambulance journey across selected locations using road-network optimization.</p></div>
+      <label for="start">Starting location</label>
+      <div class="coordinate-row"><input id="startLat" type="number" step="any" placeholder="Latitude"><input id="startLon" type="number" step="any" placeholder="Longitude"></div>
+      <label for="end">Destination</label>
+      <div class="coordinate-row"><input id="endLat" type="number" step="any" placeholder="Latitude"><input id="endLon" type="number" step="any" placeholder="Longitude"></div>
+      <label for="algorithm">Optimization algorithm</label>
+      <select id="algorithm">
+        <option value="greedy">Greedy (fast)</option>
+        <option value="dynamic_programming">Dynamic Programming (optimal)</option>
+        <option value="brute_force">Brute Force (optimal, small routes)</option>
+        <option value="backtracking">Backtracking (optimal, small routes)</option>
+      </select>
+      <button id="locateBtn" class="secondary">Use my current location as start</button>
+      <button id="routeBtn" class="primary">Optimize ambulance route <span>→</span></button>
+      <p id="message" class="message">Enter coordinates or use your current location.</p>
+      <div id="result" class="result hidden"><span class="eyebrow">OPTIMIZED DISTANCE</span><strong id="distance">—</strong><p id="algorithmName"></p></div>
+      <div class="hint">Tip: You can get coordinates by right-clicking a place in Google Maps.</div>
+    </section>
+    <section class="map-panel"><div class="map-heading"><div><span class="eyebrow">LIVE MAP VIEW</span><h2>Route visualization</h2></div><span class="map-tag">OPENSTREETMAP</span></div><div id="map"></div></section>
+  </main>
+  <footer>RescueRoute · Academic demonstration project · Map data © OpenStreetMap contributors</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
